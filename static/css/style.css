@@ -301,6 +301,42 @@ a { color: inherit; text-decoration: none; }
 .mock-bar-bills { background: #7f72cf; }
 
 /* ------------------------------------------------------------------ */
+/* Video modal                                                         */
+/* ------------------------------------------------------------------ */
+
+.video-modal {
+    margin: auto;
+    width: min(800px, calc(100% - 2rem));
+    max-width: none;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--ink);
+    overflow: visible;
+}
+
+.video-modal::backdrop { background: rgba(0, 0, 0, 0.7); }
+
+.video-modal-content { padding: 0.75rem; }
+
+.video-modal-close {
+    display: block;
+    margin: 0 0 0.5rem auto;
+    background: none;
+    border: none;
+    color: var(--paper);
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.video-modal iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+
+/* ------------------------------------------------------------------ */
 /* Buttons                                                             */
 /* ------------------------------------------------------------------ */
 
