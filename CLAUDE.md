@@ -116,7 +116,7 @@ There are no tests yet.
 - **Never put DB logic in route functions** — it belongs in `database/db.py`
 - **Never install new packages** mid-feature without flagging it — keep `requirements.txt` in sync
 - **Never use JS frameworks** — the frontend is intentionally vanilla
-- **`database/db.py` is currently empty** — do not assume helpers exist until the step that implements them
+- **`database/db.py` provides `get_db()`, `init_db()` and `seed_db()`** — the last two run at app startup; do not assume other helpers exist until the step that implements them
 - **`/login` and `/register` accept GET only** — submitting their forms returns 405 until that step is built
 - **FK enforcement is manual** — SQLite foreign keys are off by default; `get_db()` must run `PRAGMA foreign_keys = ON` on every connection
 - The app runs on **port 5001**, not the Flask default 5000 — don't change this
