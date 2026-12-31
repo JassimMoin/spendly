@@ -47,6 +47,20 @@ def init_db():
         )
 
 
+def create_user(name, email, password):
+    """Insert a user and return the new id, or None if the email is taken."""
+    password_hash = generate_password_hash(password)
+    try:
+        with closing(get_db()) as conn, conn:
+            cursor = conn.execute(
+                "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)",
+                (name, email, password_hash),
+            )
+            return cursor.lastrowid
+    except sqlite3.IntegrityError:
+        return None
+
+
 def seed_db():
     """Insert a demo user and sample expenses, only if there are no users."""
     # (day of current month, amount in rupees, category, description)
