@@ -94,15 +94,15 @@ There are no tests yet.
 
 | Route | Status |
 |---|---|
-| `GET /` | Implemented — renders `landing.html` |
+| `GET /` | Implemented — renders `landing.html`, redirects signed-in users to `/profile` |
 | `GET /register` | Implemented — renders `register.html` |
 | `POST /register` | Implemented — creates the account, redirects to `/login` |
 | `GET /login` | Implemented — renders `login.html` |
-| `POST /login` | Implemented — signs the user in, redirects to `/` |
+| `POST /login` | Implemented — signs the user in, redirects to `/profile` |
 | `GET /terms` | Implemented — renders `terms.html` |
 | `GET /privacy` | Implemented — renders `privacy.html` |
 | `GET /logout` | Implemented — clears the session, redirects to `/` |
-| `GET /profile` | Stub — Step 4 |
+| `GET /profile` | Implemented — renders `profile.html` with hardcoded sample data, signed-out users go to `/login` |
 | `GET /expenses/add` | Stub — Step 7 |
 | `GET /expenses/<id>/edit` | Stub — Step 8 |
 | `GET /expenses/<id>/delete` | Stub — Step 9 |
