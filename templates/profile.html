@@ -71,7 +71,7 @@
                 <li>
                     <div class="profile-category-row">
                         <span>{{ category.name }}</span>
-                        <span class="profile-amount">₹{{ "{:,.2f}".format(category.amount) }}</span>
+                        <span class="profile-amount">₹{{ "{:,.2f}".format(category.amount) }} · {{ category.pct }}%</span>
                     </div>
                     <progress class="profile-bar" value="{{ category.amount }}" max="{{ stats.total_spent }}"
                               aria-label="{{ category.name }} share of total spending"></progress>

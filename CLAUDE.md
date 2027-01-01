@@ -11,7 +11,9 @@ Spendly is a lightweight personal expense tracker (amounts in rupees, ₹) built
 spendly/
 ├── app.py                # All routes — single file, no blueprints
 ├── database/
-│   └── db.py             # SQLite helpers: get_db(), init_db(), seed_db(), create_user(), authenticate_user()
+│   ├── db.py             # SQLite helpers: get_db(), init_db(), seed_db(), create_user(), authenticate_user()
+│   └── queries.py        # Read-only queries for the profile page
+├── tests/                # pytest tests
 ├── templates/
 │   ├── base.html         # Shared layout — all templates must extend this
 │   └── *.html            # One template per page
@@ -25,7 +27,7 @@ spendly/
 
 **Where things belong:**
 - New routes → `app.py` only, no blueprints
-- DB logic → `database/db.py` only, never inline in routes
+- DB logic → `database/db.py`, with profile page read queries in `database/queries.py`, never inline in routes
 - New pages → new `.html` file extending `base.html`
 - Page-specific styles → new `.css` file, not inline `<style>` tags
 - Page-specific scripts → the `scripts` block of that template
@@ -86,7 +88,7 @@ venv/Scripts/python.exe -m pytest -k "test_name"
 venv/Scripts/python.exe -m pytest -s
 ```
 
-There are no tests yet.
+Tests live in `tests/`.
 
 ---
 
@@ -94,15 +96,15 @@ There are no tests yet.
 
 | Route | Status |
 |---|---|
-| `GET /` | Implemented — renders `landing.html` |
+| `GET /` | Implemented — renders `landing.html`, redirects signed-in users to `/profile` |
 | `GET /register` | Implemented — renders `register.html` |
 | `POST /register` | Implemented — creates the account, redirects to `/login` |
 | `GET /login` | Implemented — renders `login.html` |
-| `POST /login` | Implemented — signs the user in, redirects to `/` |
+| `POST /login` | Implemented — signs the user in, redirects to `/profile` |
 | `GET /terms` | Implemented — renders `terms.html` |
 | `GET /privacy` | Implemented — renders `privacy.html` |
 | `GET /logout` | Implemented — clears the session, redirects to `/` |
-| `GET /profile` | Stub — Step 4 |
+| `GET /profile` | Implemented — renders `profile.html` with the signed-in user's data from the database, signed-out users go to `/login` |
 | `GET /expenses/add` | Stub — Step 7 |
 | `GET /expenses/<id>/edit` | Stub — Step 8 |
 | `GET /expenses/<id>/delete` | Stub — Step 9 |
@@ -115,7 +117,7 @@ There are no tests yet.
 
 - **Never use raw string returns for stub routes** once a step is implemented — always render a template
 - **Never hardcode URLs** in templates — always use `url_for()`
-- **Never put DB logic in route functions** — it belongs in `database/db.py`
+- **Never put DB logic in route functions** — it belongs in `database/db.py` or `database/queries.py`
 - **Never install new packages** mid-feature without flagging it — keep `requirements.txt` in sync
 - **Never use JS frameworks** — the frontend is intentionally vanilla
 - **`database/db.py` provides `get_db()`, `init_db()`, `seed_db()`, `create_user()` and `authenticate_user()`** — `init_db()` and `seed_db()` run at app startup; do not assume other helpers exist until the step that implements them
