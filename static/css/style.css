@@ -102,9 +102,10 @@ a { color: inherit; text-decoration: none; }
 
 .nav-links a { color: var(--ink-muted); transition: color 0.2s; }
 .nav-links a:hover { color: var(--ink); }
+.nav-links a.nav-user { color: var(--ink); }
+.nav-links a.nav-user:hover { color: var(--accent); }
 
 .nav-user {
-    color: var(--ink);
     max-width: 12rem;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -653,7 +654,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (max-width: 600px) {
-    .nav-links a:not(.nav-cta):not(.nav-signout) { display: none; }
+    .nav-links a:not(.nav-cta):not(.nav-signout):not(.nav-user) { display: none; }
     .hero { padding: 2.5rem 1rem 2rem; }
     .mock-stats { grid-template-columns: 1fr; }
 }
